@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>อิแตะ เกมไพ่คริสต์มาส</title>
+<meta name="claude:search" content="อิแตะ เกมปาร์ตี้ภาษาไทยแนว ito ธีมคริสต์มาส เครื่องกลางแจกไพ่เลขลับ เรียงการ์ดตามคำใบ้แล้วเฉลย มือถือผู้เล่นดูเลขของตัวเอง A Christmas party number-ordering card game.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Kanit:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3e0b8;--ink:#1c1a16;--green:#2e5f32;--red:#b31413;--gold:#edb63f;--cream:#fff6e0;--title:#2e5f32;--title2:#b31413;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#132317;--ink:#fff6e0;--title:#8fce8f;--title2:#ff6a60;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#132317;--ink:#fff6e0;--title:#8fce8f;--title2:#ff6a60;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px Kanit,sans-serif}
+main{max-width:900px;margin:auto;padding:18px;text-align:center}
+h1{font:800 clamp(2.4rem,11vw,4.6rem)/1.2 Anton,Kanit,sans-serif;color:var(--title);margin:4px 0}h1 span{display:block;color:var(--title2);font-size:1.3em}
+h2{font-weight:800;color:var(--title);margin:14px 0 4px}
+button,input,select,textarea{font:inherit;border:0;border-radius:12px;padding:11px 16px;background:var(--cream);color:#1c1a16}
+button{cursor:pointer;background:var(--green);color:#fff;font-weight:800;margin:4px}.red{background:var(--red)}
+input,select,textarea{width:100%;max-width:420px;margin:5px 0;border:2px solid var(--green)}
+.panel{background:var(--green);color:#fff;border-radius:18px;padding:12px;margin:10px 0}.panel h2{color:#fff;margin:0}
+.line{display:flex;flex-direction:row;gap:8px;overflow-x:auto;padding:16px 6px;min-height:170px;justify-content:safe center}
+.hand{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.card{position:relative;flex:none;width:88px;height:128px;padding:0;margin:0;background:none;perspective:600px}
+.in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s}
+.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;background:var(--red);border:4px solid var(--cream);outline:2px dotted var(--gold);outline-offset:-8px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--cream);font-weight:800;padding:8px;overflow-wrap:anywhere;line-height:1.3}
+.face b{font:2.8rem Anton,sans-serif}.back{transform:rotateY(180deg);background:var(--green)}
+.sel .in{filter:drop-shadow(0 0 8px var(--gold));translate:0 -8px}
+.ok .face{box-shadow:0 0 8px 4px #3dff6e}.no .face{box-shadow:0 0 8px 4px #ff2020}
+.ok:after,.no:after{content:"✨";position:absolute;top:-14px;right:-8px;font-size:1.6rem;animation:tw .8s infinite alternate}
+.no:after{content:"✖";color:#ff2020}
+@keyframes tw{to{transform:scale(1.4) rotate(25deg)}}
+.deal{animation:deal .7s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes deal{from{transform:translateY(-55vh) rotate(-400deg) scale(.3);opacity:0}}
+.snow{position:fixed;top:0;pointer-events:none;color:#fff;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(100vh) rotate(360deg);opacity:0}}
+.big{width:200px;height:290px;margin:14px auto;display:block}.big b{font-size:6rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.logo{font-size:clamp(4rem,22vw,8rem);text-shadow:4px 5px 0 var(--gold);animation:bob 2.4s ease-in-out infinite alternate}.logo span{font-size:.45em}
+@keyframes bob{to{transform:translateY(-8px) rotate(-2deg)}}
+body{min-height:100vh;background-image:radial-gradient(rgba(179,19,20,.12) 3px,transparent 4px),radial-gradient(rgba(46,95,50,.12) 3px,transparent 4px);background-size:48px 48px;background-position:0 0,24px 24px}
+main{position:relative;z-index:1;padding-top:52px;padding-bottom:230px}
+#lights{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;justify-content:space-around;border-top:3px solid var(--green);pointer-events:none}
+#lights i{width:13px;height:19px;border-radius:50%;background:var(--red);animation:blink 1s infinite alternate}
+#lights i:nth-child(3n){background:var(--gold);animation-delay:.3s}#lights i:nth-child(3n+1){background:var(--green);animation-delay:.6s}
+@keyframes blink{to{opacity:.3;box-shadow:0 0 10px 4px var(--gold)}}
+.toy{position:fixed;z-index:2;touch-action:none;cursor:grab;user-select:none;font-size:clamp(2.4rem,9vw,4rem);line-height:1}
+.toy>span{display:block;animation:bob 2s ease-in-out infinite alternate}
+.mini{width:62px;height:90px;border-radius:10px;border:4px solid var(--cream);background:var(--red);color:var(--cream);font:2rem/82px Anton,sans-serif;text-align:center;box-shadow:0 5px 10px #0004}
+.g{background:var(--green)}
+.chip{width:52px;height:52px;border-radius:50%;background:var(--gold);border:7px dashed var(--red)}
+body:not([data-v=home]) .toy:nth-of-type(n+7){display:none}
+.line{background:var(--green);border:8px solid #8a5a2b;border-radius:24px;box-shadow:inset 0 0 30px #0007}
+.drag{touch-action:none;cursor:grab}.ghost{position:fixed;z-index:20;pointer-events:none;margin:0}body[data-v=me] .toy{display:none}
+#qr{display:inline-block;background:#fff;padding:14px;border-radius:16px}#cam{width:100%;max-width:320px;border-radius:16px}
+</style>
+</head>
+<body>
+<div id="lights" aria-hidden="true"></div>
+<main id="app"></main>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+const CATS={"สายฮา & ปั่นวง":["อาชีพของคนรักที่คุณอยากให้เป็น","สิ่งที่จะทำให้คุณประหลาดใจถ้าหลุดออกมาจากก้น","ข้ออ้างมาสายที่ฟังดูไม่น่าเชื่อถือที่สุด","พลังวิเศษที่ไร้ประโยชน์ที่สุด","เหตุผลที่ทำให้โดนทำโทษหรือเข้าห้องปกครอง"],
+"กิน-เที่ยว-ชีวิตประจำวัน":["รสชาติไอศกรีมยอดนิยม","จังหวัดน่าเที่ยวในไทย","กลิ่นที่ชวนหงุดหงิดหรือชวนเวียนหัวที่สุด","เสียงที่น่ารำคาญที่สุด","วิชาเรียนหรือสัตว์เลี้ยงที่เข้ากับตัวเองที่สุด"],
+"ป๊อปคัลเจอร์ & สเกลเวอร์ ๆ":["ตัวละครจากหนัง/การ์ตูนที่แข็งแกร่งที่สุด","หนังเก่า vs หนังใหม่ หรือระดับความปังของเพลง","ส่วนของร่างกายที่ไม่เหมาะกับการสักที่สุด","ระดับความขี้ลืมที่น่าขายหน้า"]};
+const ALL=Object.values(CATS).flat(),$=id=>document.getElementById(id),app=$('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rand=n=>Math.floor(Math.random()*n);
+let S={view:'home'},room=null,mq=null,online=false,fresh=false;
+try{S=JSON.parse(sessionStorage.getItem('xito'))||S}catch(e){}
+function deck(code){let a=Number(code)>>>0;const r=()=>{a=a+0x6D2B79F5>>>0;let t=Math.imul(a^a>>>15,1|a);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296};
+ const d=Array.from({length:100},(_,i)=>i+1);for(let i=99;i;i--){const j=Math.floor(r()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d}
+const T=t=>`itae-xmas-v1/${S.room}/${t}`;
+const pub=(t,d)=>{if(mq)mq.publish(T(t),d?JSON.stringify(d):'',{retain:true,qos:1})};
+function send(){pub('state',{ids:S.ids||[],names:S.names||[],code:S.code||null,cat:S.code?S.cat:'',order:S.order||[],open:S.open||[],reveal:!!S.reveal})}
+const ZERO='<div class="card"><div class="face back"><b>0</b></div></div>';
+function act(to){if(mq&&room)mq.publish(T('a/'+S.id),JSON.stringify({to,code:room.code}),{qos:1})}
+function move(p,to){S.order=S.order.filter(x=>x!==p);if(to>=0)S.order.splice(Math.min(to,S.order.length),0,p)}
+function addJoined(){for(const [id,n] of Object.entries(S.joined||{}))if(!S.ids.includes(id)&&S.ids.length<10){S.ids.push(id);S.names.push(n)}}
+function connect(){
+ if(mq){mq.end();mq=null}online=false;room=null;
+ if(!S.room||!window.mqtt)return;
+ const host=S.view==='setup'||S.view==='host';
+ mq=mqtt.connect('wss://broker.emqx.io:8084/mqtt');
+ mq.on('connect',()=>{online=true;mq.subscribe(host?[T('p/+'),T('a/+')]:T('state'),{qos:1});if(host){if(S.view==='host')send()}else pub('p/'+S.id,{name:S.name});draw()});
+ mq.on('offline',()=>{online=false;draw()});
+ mq.on('message',(topic,msg)=>{let d=null;try{d=JSON.parse(msg.toString())}catch(e){}
+  if(host){const [kind,id]=topic.split('/').slice(-2);if(!/^[a-z0-9]+$/.test(id))return;S.joined=S.joined||{};
+   if(kind==='a'){const p=S.view==='host'?S.ids.indexOf(id):-1;if(p<0||!d||!S.code||d.code!==S.code||S.reveal||!Number.isInteger(d.to))return;move(p,d.to);send();draw();return}
+   if(!d){delete S.joined[id];if(S.view==='host'&&!S.code){const k=S.ids.indexOf(id);if(k>=0){S.ids.splice(k,1);S.names.splice(k,1);send()}}draw();return}
+   if(typeof d.name!=='string')return;const n=d.name.slice(0,20);
+   for(const old in S.joined)if(old!==id&&S.joined[old]===n){delete S.joined[old];if(S.ids){const k=S.ids.indexOf(old);if(k>=0)S.ids[k]=id}pub('p/'+old,null)}
+   S.joined[id]=n;
+   if(S.view==='host'){if(!S.code)addJoined();send()}
+   draw();return}
+  const ok=d&&Array.isArray(d.ids)&&Array.isArray(d.names);const changed=ok&&(!room||room.code!==d.code);room=ok?d:null;
+  if(changed){S.peek=false;fresh=true}if(!dragging)draw()});
+}
+function card(name,num,cls,attr,delay){return `<button class="card ${cls}" ${attr} ${delay!=null?`style="animation-delay:${delay}s"`:''}><span class="in"><span class="face">🎄<span>${esc(name)}</span></span><span class="face back">${num===''?'':`<b>${num}</b>${esc(name)}`}</span></span></button>`}
+function draw(){
+ try{sessionStorage.setItem('xito',JSON.stringify(S))}catch(e){}
+ let h='';const v=S.view;
+ if(v==='home')h=`<h1 class="logo">อิแตะ<span>คริสต์มาส 🎅</span></h1><p>ใบ้เลขลับตามหัวข้อ ห้ามพูดตัวเลข แล้วเรียงน้อยไปมากจากซ้ายไปขวา</p><button data-a="setup">เครื่องกลาง</button><button class="red" data-a="join">ผู้เล่น</button>`;
+ if(v==='setup'){const n=Object.values(S.joined||{});h=`<h2>รหัสห้อง</h2><h1 style="letter-spacing:.15em">${S.room}</h1><div id="qr"></div><p>สแกนคิวอาร์เพื่อเข้าห้อง หรือกด “ผู้เล่น” แล้วพิมพ์รหัส</p><p>${online?'เข้ามาแล้ว '+n.length+' คน':'กำลังเชื่อมต่อ…'}</p><div class="panel">${n.map(esc).join(' · ')||'รอเพื่อนเข้าห้อง'}</div>${n.length>=2?'<button class="red" data-a="make">เริ่มเกม</button>':''}<button data-a="home">กลับ</button>`}
+ if(v==='host'){
+  const nums=S.code?deck(S.code):[],sorted=S.order.map(i=>nums[i]).sort((a,b)=>a-b);
+  const row=S.order.map((p,i)=>{const o=S.open.includes(p);return card(S.names[p],o?nums[p]:'',(o?'flip '+(nums[p]===sorted[i]?'ok':'no'):'')+(S.sel===p?' sel':''),`data-a="tap" data-i="${p}"`)}).join('');
+  const hand=S.code?S.names.map((n,p)=>S.order.includes(p)?'':card(n,'',fresh?'deal':'',`data-a="put" data-i="${p}"`,fresh?p*.18:null)).join(''):'';
+  const full=S.code&&S.order.length===S.names.length;
+  h=`<p>รหัสห้อง <b>${S.room}</b>${online?'':' (กำลังเชื่อมต่อ…)'}</p><div class="panel ${fresh?'deal':''}"><h2>${S.code?esc(S.cat):'🎁 หัวข้อลับ รอลุ้นตอนแจกไพ่'}</h2></div>
+  ${S.reveal?'':`<select id="cat" aria-label="เลือกหัวข้อ">${Object.entries(CATS).map(([g,l])=>`<optgroup label="${g}">${l.map(c=>`<option ${c===S.cat?'selected':''}>${c}</option>`).join('')}</optgroup>`).join('')}</select><button data-a="rand">สุ่มหัวข้อ</button>`}
+  ${S.code?`  <p>← น้อย (1) · มาก (100) →</p><div class="line">${ZERO}${row}</div>`:''}
+  <div class="hand">${hand}</div>
+  ${!S.code?'<button class="red" data-a="deal">🎁 สุ่มแจกไพ่</button>':''}
+  ${S.code&&!S.reveal&&!full?'<p>แตะการ์ดด้านล่างเพื่อวางต่อทางขวา</p>':''}
+  ${!S.reveal&&S.sel!=null?'<div><button data-a="left">◀ ย้ายซ้าย</button><button data-a="right">ย้ายขวา ▶</button><button data-a="back">หยิบออก</button></div>':''}
+  ${full&&!S.reveal?'<button class="red" data-a="reveal">เฉลย</button>':''}
+  ${S.reveal&&S.open.length<S.names.length?'<p>แตะการ์ดเพื่อเปิดทีละใบ</p><button class="red" data-a="all">เปิดไพ่ทั้งหมด</button>':''}
+  <div>${S.code?'<button data-a="again">รอบใหม่</button>':''}<button data-a="home">ออก</button></div>`;
+ }
+ if(v==='join')h=`<h2>เข้าห้อง</h2><button data-a="scan">📷 สแกน QR</button><br><video id="cam" playsinline muted hidden></video><p id="msg"></p><input value="${S.pre||''}" id="code" inputmode="numeric" maxlength="5" placeholder="รหัสห้อง 5 หลัก"><br><input id="nm" maxlength="20" placeholder="ชื่อของคุณ"><br><button class="red" data-a="enter">เข้าเกม</button><button data-a="home">กลับ</button>`;
+ if(v==='me'){const k=room?room.ids.indexOf(S.id):-1;h=`<p>ห้อง ${S.room} · ${esc(S.name)}</p>`;
+  if(k>=0&&room.code){const nums=deck(room.code),order=room.order||[],open=room.open||[],sorted=order.map(i=>nums[i]).sort((a,b)=>a-b),placed=order.includes(k),mine=placed||room.reveal?'':'drag';
+   const row=order.map((p,i)=>{const o=open.includes(p);return card(room.names[p],o?nums[p]:'',(o?'flip '+(nums[p]===sorted[i]?'ok':'no'):'')+(p===k?' sel'+(room.reveal?'':' drag'):''),'')}).join('');
+   h+=`<div class="panel ${fresh?'deal':''}"><h2>${esc(room.cat)}</h2></div>
+   ${card(S.name,S.peek?nums[k]:'',S.peek?'flip':'','data-a="peek"')}<p>แตะไพ่ใบบนเพื่อดูเลขลับ</p>
+   <p>← น้อย (1) · มาก (100) →</p><div class="line">${ZERO}${row}</div>
+   ${mine?`<div class="hand">${card(S.name,'','drag','')}</div><p>ลากไพ่ใบนี้ไปวางบนโต๊ะ</p><button data-a="place">วางลงโต๊ะ</button>`:''}
+   ${placed&&!room.reveal?'<p>ลากไพ่ของคุณเพื่อย้ายที่ได้</p><button data-a="pl">◀ ย้ายซ้าย</button><button data-a="pr">ย้ายขวา ▶</button><button data-a="pick">หยิบคืน</button>':''}`}
+  else h+=`<div class="panel"><h2>${!online?'กำลังเชื่อมต่อ…':k>=0?'เข้าห้องแล้ว รอลุ้นหัวข้อ':'รอเครื่องกลางรับเข้าวง'}</h2></div>`;
+  h+='<br><button data-a="home">ออก</button>';
+ }
+ stopCam();app.innerHTML=h;if(v==='setup'&&window.QRCode)new QRCode($('qr'),{text:location.origin+location.pathname+'?room='+S.room,width:220,height:220});fresh=false;document.body.dataset.v=v;
+}
+let stream=null;
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+async function scan(){
+ const video=$('cam'),msg=$('msg');stopCam();
+ try{if(!window.jsQR)throw 0;const got=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+  if(!video.isConnected){got.getTracks().forEach(t=>t.stop());return}
+  stream=got;video.srcObject=got;video.hidden=false;await video.play();msg.textContent='ส่องคิวอาร์บนเครื่องกลาง'}
+ catch(e){msg.textContent='เปิดกล้องไม่ได้ ให้พิมพ์รหัสแทน';return}
+ const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+ (function tick(){if(!stream||!video.isConnected)return;
+  if(video.videoWidth){cv.width=video.videoWidth;cv.height=video.videoHeight;cx.drawImage(video,0,0);
+   const q=jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height),m=q&&q.data.match(/[?&]room=(\d{5})/);
+   if(m){$('code').value=m[1];stopCam();video.hidden=true;msg.textContent='สแกนได้แล้ว ใส่ชื่อแล้วกดเข้าเกม';$('nm').focus();return}}
+  requestAnimationFrame(tick)})();
+}
+function snow(){for(let i=0;i<24;i++){const s=document.createElement('span');s.className='snow';s.textContent='❄';s.style.left=rand(100)+'vw';s.style.animationDelay=Math.random()+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3600)}}
+const clear=()=>Object.assign(S,{code:null,order:[],open:[],sel:null,reveal:false});
+app.onchange=e=>{if(e.target.id==='cat'){S.cat=e.target.value;if(S.code)send();draw()}};
+app.onclick=e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=Number(b.dataset.i);if(a==='scan'){scan();return}
+ if(a==='home'){if(S.view==='me')pub('p/'+S.id,null);if(S.view==='setup'||S.view==='host'){pub('state',null);for(const id in S.joined||{})pub('p/'+id,null)}S={view:a};connect()}
+ if(a==='join')S={view:a};
+ if(a==='setup'){S={view:a,room:String(10000+rand(90000)),joined:{}};connect()}
+ if(a==='make'){Object.assign(S,{view:'host',ids:[],names:[],cat:ALL[rand(ALL.length)]});clear();addJoined();send()}
+ if(a==='rand'){let c;do c=ALL[rand(ALL.length)];while(c===S.cat);S.cat=c;if(S.code)send()}
+ if(a==='deal'){S.code=String(100000+rand(900000));fresh=true;snow();send()}
+ if(a==='again'){clear();S.cat=ALL[rand(ALL.length)];addJoined();send()}
+ if(a==='put'&&!S.reveal)S.order.push(i);
+ if(a==='tap'){if(S.reveal){if(!S.open.includes(i))S.open.push(i)}else S.sel=S.sel===i?null:i}
+ if(a==='left'||a==='right'){const k=S.order.indexOf(S.sel),j=k+(a==='left'?-1:1);if(j>=0&&j<S.order.length)[S.order[k],S.order[j]]=[S.order[j],S.order[k]]}
+ if(a==='back'){S.order=S.order.filter(p=>p!==S.sel);S.sel=null}
+ if(a==='reveal'){S.reveal=true;S.sel=null}
+ if(a==='all')S.open=[...S.order];
+ if(a==='enter'){const c=$('code').value.trim(),n=$('nm').value.trim();if(!/^\d{5}$/.test(c)){$('code').value='';$('code').placeholder='รหัสต้องมี 5 หลัก';return}if(!n){$('nm').placeholder='ใส่ชื่อก่อนนะ';return}
+  S={view:'me',room:c,name:n,id:Math.random().toString(36).slice(2,10),peek:false};connect()}
+ if(a==='peek')S.peek=!S.peek;
+ if(S.view==='me'&&room){const k=room.ids.indexOf(S.id),at=(room.order||[]).indexOf(k);if(a==='place')act(99);if(a==='pl')act(Math.max(0,at-1));if(a==='pr')act(at+1);if(a==='pick')act(-1)}
+ if(S.view==='host')send();
+ draw();
+};
+const qp=new URLSearchParams(location.search).get('room');
+if(/^\d{5}$/.test(qp||'')){if(!(S.view==='me'&&S.room===qp))S={view:'join',pre:qp};history.replaceState(null,'',location.pathname)}
+draw();
+$('lights').innerHTML='<i></i>'.repeat(18);
+const mini=(n,g)=>`<div class="mini ${g||''}">${n}</div>`,chip='<div class="chip"></div>';
+[[mini(3),3,68,-14],[mini(47,'g'),17,75,8],[mini(100),80,70,12],['🎄',2,84],['⛄',84,84],['🎁',44,82],[mini('🎄','g'),66,78,-9],['🎲',31,86],[chip,55,70],[chip,28,66],['🍬',90,55],['🔔',4,46],['🦌',62,90],['🍪',14,91],['⭐',87,12],['🧦',3,13],[mini('?'),48,66,5]].forEach(([html,x,y,r],k)=>{
+ const t=document.createElement('div');t.className='toy';t.setAttribute('aria-hidden','true');
+ t.innerHTML=`<span style="animation-delay:-${k*.3}s"><div style="rotate:${r||0}deg">${html}</div></span>`;t.style.left=x+'%';t.style.top=y+'%';
+ let dx,dy,on=false;
+ t.onpointerdown=e=>{on=true;dx=e.clientX-t.offsetLeft;dy=e.clientY-t.offsetTop;t.setPointerCapture(e.pointerId);t.style.scale='1.2'};
+ t.onpointermove=e=>{if(!on)return;t.style.left=Math.max(0,Math.min(innerWidth-40,e.clientX-dx))+'px';t.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-dy))+'px'};
+ t.onpointerup=t.onpointercancel=()=>{on=false;t.style.scale='1'};
+ document.body.appendChild(t)});
+if(S.room)connect();
+let dragging=null;
+app.onpointerdown=e=>{const c=e.target.closest('.drag');if(!c||S.view!=='me')return;e.preventDefault();
+ const g=c.cloneNode(true);g.classList.add('ghost');g.classList.remove('sel');document.body.appendChild(g);dragging=g;
+ const at=ev=>{g.style.left=ev.clientX-44+'px';g.style.top=ev.clientY-64+'px'};at(e);
+ const end=ev=>{removeEventListener('pointermove',at);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);g.remove();dragging=null;
+  const line=app.querySelector('.line');
+  if(line&&ev.type==='pointerup'){const r=line.getBoundingClientRect();if(ev.clientY>r.top-30&&ev.clientY<r.bottom+30){
+   act([...line.children].slice(1).filter(x=>!x.classList.contains('sel')&&x.getBoundingClientRect().left+44<ev.clientX).length)}}
+  draw()};
+ addEventListener('pointermove',at);addEventListener('pointerup',end);addEventListener('pointercancel',end)};
+</script>
+</body>
+</html>
