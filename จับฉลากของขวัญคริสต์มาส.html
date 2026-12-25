@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>จับฉลากของขวัญคริสต์มาส</title>
+<meta name="claude:search" content="เว็บจับฉลากของขวัญคริสต์มาสแบบ Secret Santa ผลัดกันกดชื่อตัวเองบนเครื่องเดียวแล้วหมุนวงล้อสุ่มว่าต้องให้ของขวัญใคร ไม่มีใครจับได้ตัวเอง ธีมสีเขียวสนและป้ายของขวัญ">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#14432f;--ink:#fff;--tag:#fff;--tagink:#14432f;--red:#c8243c;--gold:#f2c14e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c2a1e;--tag:#f3f7f4}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c2a1e;--tag:#f3f7f4}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Mitr,sans-serif}
+main{max-width:26rem;margin:0 auto;padding:1.5rem 1rem}
+h1{font-size:1.7rem;margin:0 0 .25rem}
+p{margin:0 0 1.25rem}
+button{font:inherit;cursor:pointer;border:0;border-radius:.6rem;padding:.8rem 1rem}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#list{display:grid;grid-template-columns:1fr;gap:.5rem;margin-top:1rem}
+#list button{display:flex;align-items:center;gap:.8rem;width:100%;background:var(--tag);color:var(--tagink);font-size:1rem;text-align:left}
+#list button::before{content:"";width:.8rem;height:.8rem;border-radius:50%;background:var(--bg);flex:none}
+#list button:disabled{opacity:1;cursor:default}
+#list span{margin-left:auto}
+#box{display:none;text-align:center;background:var(--red);color:#fff;border-radius:1rem;padding:2rem 1rem;border-top:.6rem solid var(--gold)}
+#who{font-size:2rem;font-weight:600;margin:.75rem 0;min-height:3rem}
+#wrap{position:relative;width:min(17rem,100%);aspect-ratio:1;margin:1rem auto 0}
+#wrap::after{content:"";position:absolute;left:50%;top:-.6rem;margin-left:-.8rem;border:.8rem solid transparent;border-top:1.6rem solid var(--gold);border-bottom:0}
+#wheel{position:absolute;inset:0;border-radius:50%;border:.3rem solid #fff;transition:transform 4s cubic-bezier(.15,.7,.1,1)}
+#wheel i{position:absolute;left:50%;top:0;width:6rem;margin-left:-3rem;height:50%;transform-origin:50% 100%;text-align:center;padding-top:.8rem;font-style:normal;font-size:.85rem}
+.b:disabled{opacity:.5}
+.b{background:var(--gold);color:#14432f;margin:.25rem}
+.q{background:transparent;color:var(--ink);text-decoration:underline;margin-top:1rem}
+</style>
+</head>
+<body>
+<main>
+<h1>🎄 จับฉลากของขวัญ</h1>
+<p id="hint">ส่งมือถือต่อกัน กดชื่อตัวเองแล้วหมุนวงล้อ</p>
+<div id="wrap"><div id="wheel"></div></div>
+<div id="list"></div>
+<div id="box" aria-live="polite">
+<div id="msg"></div>
+<div id="who"></div>
+<button class="b" id="ok"></button>
+<button class="q" id="back">ไม่ใช่ฉัน กลับไป</button>
+</div>
+<button class="q" id="reset">เริ่มจับใหม่ทั้งหมด</button>
+</main>
+<script>
+const names=["มิ้ม","แพร","ตัง","ชิว","พลอยแหวน","โฟกัส","กัณ"],KEY="xmaswheel";
+const COL=["#14432f","#c8243c","#2f7d5a","#8e1b2d","#1d5c73","#9a5b12","#5b3a78"];
+const $=id=>document.getElementById(id);
+function rand(n){const lim=Math.floor(4294967296/n)*n;let x;do{x=crypto.getRandomValues(new Uint32Array(1))[0]}while(x>=lim);return x%n}
+let s,sure,timer;
+try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!s||!s.got)s={got:{}};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function left(){const t=Object.values(s.got);return names.map((_,i)=>i).filter(i=>!t.includes(i))}
+function paint(pool){
+  const w=$("wheel"),seg=360/pool.length;
+  $("wrap").style.display=pool.length?"":"none";
+  w.style.transition="none";w.style.transform="rotate(0deg)";w.offsetHeight;w.style.transition="";
+  w.style.background="conic-gradient("+pool.map((n,k)=>COL[n]+" "+k*seg+"deg "+(k+1)*seg+"deg").join(",")+")";
+  w.innerHTML="";
+  pool.forEach((n,k)=>{const l=document.createElement("i");l.textContent=names[n];l.style.transform="rotate("+(k+.5)*seg+"deg)";w.append(l)});
+}
+function home(){
+  clearTimeout(timer);sure=false;
+  paint(left());$("box").style.display="none";$("list").style.display="";$("reset").style.display="";
+  $("reset").textContent="เริ่มจับใหม่ทั้งหมด";$("list").innerHTML="";
+  names.forEach((n,i)=>{
+    const b=document.createElement("button");b.textContent=n;
+    if(i in s.got){b.disabled=true;const t=document.createElement("span");t.textContent="ได้ของ "+names[s.got[i]];b.append(t)}
+    b.onclick=()=>turn(i);$("list").append(b);
+  });
+  $("hint").textContent=Object.keys(s.got).length===names.length?"จับครบทุกคนแล้ว ไปหาของขวัญกัน! 🎁":"ส่งมือถือต่อกัน กดชื่อตัวเองด้านล่าง แล้วกดหมุน";
+}
+function turn(i){
+  const pool=left().filter(n=>n!==i),seg=360/pool.length,w=$("wheel"),ok=$("ok");let rot=0;
+  $("list").style.display="none";$("reset").style.display="none";$("box").style.display="block";$("back").style.display="";
+  $("msg").textContent="ตาของ "+names[i];$("who").textContent="";
+  paint(pool);
+  ok.disabled=false;
+  if(!pool.length){
+    $("who").textContent="เหลือแค่ชื่อตัวเอง 😅";ok.textContent="ล้างผล จับใหม่ทุกคน";
+    ok.onclick=()=>{s={got:{}};save();home()};return;
+  }
+  ok.textContent="หมุนวงล้อ";
+  const spin=()=>{
+    ok.disabled=true;$("back").style.display="none";$("who").textContent="";
+    const k=rand(pool.length),off=(rand(801)/1000-.4)*seg;
+    const target=(360-(k+.5)*seg+off+360)%360;
+    rot+=1800+((target-rot%360)+360)%360;
+    w.style.transform="rotate("+rot+"deg)";
+    timer=setTimeout(()=>{
+      ok.disabled=false;const r=pool[k];
+      s.got[i]=r;save();
+      $("who").textContent="ให้ "+names[r];ok.textContent="กลับหน้าแรก";ok.onclick=home;
+    },4100);
+  };
+  ok.onclick=spin;
+}
+$("back").onclick=home;
+$("reset").onclick=()=>{
+  if(!sure){sure=true;$("reset").textContent="กดอีกครั้งเพื่อล้างผลและจับใหม่";return}
+  s={got:{}};save();home();
+};
+home();
+</script>
+</body>
+</html>
